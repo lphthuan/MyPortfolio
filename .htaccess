@@ -4,6 +4,11 @@
 RewriteEngine On
 RewriteBase /
 
+# WordPress core updates can overwrite index.php on this shared hosting.
+# Keep the portfolio entry point outside WordPress-owned files.
+DirectoryIndex portfolio.php
+RewriteRule ^index\.php$ portfolio.php [L]
+
 # Prevent directory browsing
 Options -Indexes
 

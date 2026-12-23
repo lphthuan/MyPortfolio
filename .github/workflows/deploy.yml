@@ -14,6 +14,9 @@ jobs:
       - name: 🚚 Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Validate PHP syntax
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
       - name: 📂 Sync files to Hosting via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -32,3 +35,6 @@ jobs:
             README.md
             *.docx
             *.log
+
+      - name: Verify deployed portfolio
+        run: node .github/scripts/verify-site.mjs
